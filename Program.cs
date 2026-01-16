@@ -1,38 +1,50 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
-using System;
+using Mission2Assignment;
 
 public class Program
 {
     public static void Main(string[] args)
     {
-        DiceRoll ds = new DiceRoll();
-        
-        
+
         Console.Write("How many dice would you like to roll? ");
-        int diceCount;
-        if (!int.TryParse(Console.ReadLine(), out diceCount) || diceCount < 1)
+
+        if (!int.TryParse(Console.ReadLine(), out int diceCount) || diceCount < 1)
         {
-            Console.WriteLine("Please enter a number between 1 and 100");
+            Console.WriteLine("Please enter a number between 1 and 1000");
             return;
         }
+        // Pass user input into DiceRoll
+        DiceRoll diceRoll = new DiceRoll(diceCount);
+
+
+        int[] rolls = diceRoll.RollDice();
+
         int total = 0;
-        int [] rolls = new int[diceCount];
-        Console.WriteLine("\nRolling dice...\n");
-        
-        for (int i = 1; i <= diceCount; i++)
+        foreach (int roll in rolls)
         {
-            int roll = random.Next(1, 7);
-            Console.WriteLine($"Die {i}: {roll}");
             total += roll;
         }
         
-        for (int i = 1; i <= diceCount; i++)
+        
+        int[] frequencies = new int [6];
+        
+        foreach (int roll in rolls)
         {
-            int roll = random.Next(1, 7);
-            Console.WriteLine($"Die {i}: {roll}");
-            total += roll;
+            frequencies[roll - 1]++;
         }
-        Console.WriteLine($"\nTotal of all dice: {total}");
+        
+        int totalRolls = rolls.Length;
+        
+        Console.WriteLine("\nHistogram");
+
+        for (int i = 0; i < frequencies.Length; i++)
+        {
+            int percentage = (int)((frequencies[i] / (double)totalRolls) * 100);
+            
+            Console.Write($"{i+1}: ");
+            Console.WriteLine(new string('*',  percentage));
+        }
     }
+    
 }
